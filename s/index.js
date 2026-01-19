@@ -190,8 +190,8 @@ function getChromeVersion() {
         case 'Android':
             break;
         case 'iOS':
-            // iOS version formatting
-            osVersion = osVersion[1] + '.' + osVersion[2] + '.' + (osVersion[3] | 0);
+            // iOS version would require additional parsing from userAgent
+            // The original code had a bug here, attempting to access array indices on a string
             break;
     }
 
@@ -243,7 +243,7 @@ const getFilename = (url) => {
 /**
  * Resource loading error handler
  * Logs errors when images, scripts, or CSS files fail to load
- * Also detects if ad blockers are blocking resources
+ * Also detects if ad blockers are blocking resources or if critical resources fail
  */
 window.addEventListener('error', function(event) {
     const watchedTags = ['IMG', 'SCRIPT', 'LINK'];
@@ -268,30 +268,6 @@ window.addEventListener('error', function(event) {
         if (resourceUrl === 'https://securepubads.g.doubleclick.net/tag/js/gpt.js') {
             console.log('gpt ads blocked');
         }
-        
-        return true;
-    }
-}, true);
-
-/**
- * Secondary resource loading error handler
- * Checks if main application JavaScript fails to load from arcai.com
- */
-window.addEventListener('error', function(event) {
-    const watchedTags = ['IMG', 'SCRIPT', 'LINK'];
-    const fileTypes = {
-        'IMG': 'Picture file',
-        'SCRIPT': 'JavaScript file',
-        'LINK': 'CSS file'
-    };
-    
-    const target = event.target;
-    
-    if (watchedTags.indexOf(target.tagName) !== -1) {
-        const resourceUrl = target.tagName === 'LINK' ? target.href : target.src;
-        const filename = getFilename(resourceUrl);
-        
-        console.log('src：' + resourceUrl + ' File ' + fileTypes[target.tagName] + ' failed loading. ');
         
         // Check if main JavaScript from arcai.com failed to load
         if (resourceUrl.match(/arcai.com/i)) {
