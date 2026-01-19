@@ -310,12 +310,12 @@ const isWindowsXP = userAgentLower.indexOf('windows nt 5.1') > 0;
 
 // Browser compatibility warnings
 // Show warning if using Safari
-if (jscd.browser === 'Safari') {
+if (window.jscd && window.jscd.browser === 'Safari') {
     document.write('<div style=\'color: white\'>Netcut 3.0 needs Google Chrome on MacOS or Windows 7 Above </div>');
 }
 
 // Show warning for incompatible OS or Windows XP
-if ((jscd.os !== 'Windows' && jscd.os !== 'MacOS') || isWindowsXP) {
+if (window.jscd && ((window.jscd.os !== 'Windows' && window.jscd.os !== 'MacOS') || isWindowsXP)) {
     document.write('<div style=\'color: white\'>Netcut for windows needs MacOS and Windows 7 or higher. </div>');
 } else {
     // Check Chrome version
